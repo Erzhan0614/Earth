@@ -1,0 +1,173 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addBtn,
+.secondaryBtn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(242, 235, 226, 0.88);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.addBtn {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.secondaryBtn {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.addBtn:hover,
+.secondaryBtn:hover {
+  transform: scale(1.03);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.error {
+  color: #e5a4a4;
+  font-size: 0.82rem;
+  margin: 2px 0 0;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalCard {
+  width: min(760px, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 8, 10, 0.88);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
+  padding: 18px;
+}
+
+.modalCard h3 {
+  margin: 0 0 10px;
+  color: rgba(245, 240, 233, 0.95);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.previewVideo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  margin: 6px 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 7px 9px;
+  background: rgba(0, 0, 0, 0.24);
+  color: rgba(245, 240, 233, 0.94);
+  font-size: 0.96rem;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(225, 213, 197, 0.6);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.textarea {
+  min-height: 64px;
+}
+
+.advancedToggle {
+  border: none;
+  background: transparent;
+  padding: 4px 0 2px;
+  color: rgba(227, 214, 197, 0.86);
+  cursor: pointer;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.advancedActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.applyAllBtn {
+  border: none;
+  background: transparent;
+  padding: 4px 0 2px;
+  color: rgba(245, 240, 233, 0.72);
+  cursor: pointer;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.applyAllBtn:hover {
+  color: rgba(245, 240, 233, 0.9);
+}
+
+.helper {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: rgba(214, 200, 182, 0.66);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}

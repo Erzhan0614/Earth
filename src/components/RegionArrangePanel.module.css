@@ -1,0 +1,130 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(3px);
+}
+
+.card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 64px));
+  height: min(520px, calc(100vh - 96px));
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 8, 10, 0.95);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+  padding: 14px 14px 18px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.12rem;
+  color: rgba(248, 242, 233, 0.94);
+}
+
+.closeBtn {
+  border: none;
+  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(244, 240, 233, 0.9);
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(221, 210, 194, 0.68);
+}
+
+.grid {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  padding: 4px;
+}
+
+.tile {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.tile img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.dragging {
+  opacity: 0.6;
+  transform: scale(0.96);
+}
+
+.bottomRight {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trash,
+.placementBtn,
+.recallBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(236, 228, 217, 0.82);
+  font-size: 0.9rem;
+}
+
+.placementBtn {
+  cursor: pointer;
+}
+
+.placementBtnActive {
+  border-color: rgba(244, 244, 244, 0.76);
+  color: rgba(248, 248, 248, 0.96);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.trashActive {
+  border-color: rgba(229, 129, 129, 0.54);
+  background: rgba(229, 129, 129, 0.15);
+}
+
+.recallBtn {
+  width: 54px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.footerCount {
+  font-size: 0.74rem;
+  color: rgba(214, 201, 184, 0.62);
+}

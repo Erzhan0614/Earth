@@ -1,0 +1,12 @@
+node_modules
+server/node_modules
+dist
+server/dist
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+*.log
+.DS_Store
+env.zip

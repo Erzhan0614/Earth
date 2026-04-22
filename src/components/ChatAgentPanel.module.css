@@ -1,0 +1,509 @@
+.dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 32;
+  pointer-events: auto;
+}
+
+.collapsedBtn {
+  border: none;
+  background: rgba(13, 14, 18, 0.62);
+  color: rgba(246, 241, 235, 0.9);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.9rem;
+  backdrop-filter: blur(9px);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.collapsedBtn:hover {
+  background: rgba(16, 17, 22, 0.72);
+  color: rgba(252, 248, 242, 0.96);
+}
+
+.panel {
+  width: min(360px, calc(100vw - 24px));
+  /* Taller on large screens so disambiguation + chat stay usable */
+  height: min(92vh, 720px);
+  min-height: min(420px, 92vh);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(10, 11, 14, 0.78);
+  backdrop-filter: blur(12px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
+}
+
+.topBlock {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.focusBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 12px 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.focusLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(230, 224, 216, 0.55);
+}
+
+.focusTitle {
+  font-size: 0.8rem;
+  color: rgba(252, 248, 242, 0.92);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.focusClear {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: rgba(200, 190, 178, 0.75);
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.focusClear:hover {
+  color: rgba(248, 242, 234, 0.9);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.title {
+  margin: 0;
+  color: rgba(255, 250, 245, 0.9);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.closeBtn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 250, 245, 0.84);
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.closeBtn:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.messages {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+}
+
+.messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.subpanel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 7, 10, 0.55);
+  border-radius: 11px;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  /* Cap height so filters stay visible; stills scroll inside .subpanelResults */
+  max-height: min(58vh, 500px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.subpanelHead,
+.suggestOpen,
+.subpanelMicro,
+.subpanelFields {
+  flex-shrink: 0;
+}
+
+.subpanelResults {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.38) transparent;
+}
+
+.subpanelResults::-webkit-scrollbar {
+  width: 5px;
+}
+
+.subpanelResults::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.subpanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subpanelTitle {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(236, 230, 222, 0.72);
+}
+
+.subpanelDismiss {
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(220, 212, 202, 0.78);
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.subpanelDismiss:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: rgba(252, 248, 242, 0.95);
+}
+
+.suggestOpen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 7px 9px;
+  cursor: pointer;
+  color: rgba(246, 241, 235, 0.9);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.suggestOpen:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.suggestOpen:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.suggestOpenThumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.subpanelMicro {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(228, 222, 214, 0.78);
+}
+
+.subpanelFields {
+  display: grid;
+  gap: 8px;
+}
+
+.fieldBlock {
+  display: grid;
+  gap: 4px;
+}
+
+.fieldLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(220, 212, 200, 0.55);
+}
+
+.subpanelHint {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgba(236, 228, 218, 0.72);
+}
+
+.select {
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 11, 14, 0.84);
+  color: rgba(248, 243, 238, 0.95);
+  padding: 6px 8px;
+  font-size: 0.8rem;
+}
+
+.thumbGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.thumbCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+}
+
+.thumbCard:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.thumbCard:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.thumbCardImg {
+  aspect-ratio: 16 / 9;
+  max-height: 88px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.thumbCardImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbCardMeta {
+  padding: 6px 7px 8px;
+  display: grid;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.thumbCardTitle {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: rgba(250, 246, 240, 0.94);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.thumbCardSub {
+  font-size: 0.65rem;
+  line-height: 1.25;
+  color: rgba(210, 202, 192, 0.65);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.messageBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.messageBlockUser {
+  align-items: flex-end;
+}
+
+.bubble {
+  border-radius: 11px;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  width: fit-content;
+  max-width: 92%;
+  align-self: start;
+}
+
+.assistant {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 238, 232, 0.92);
+  max-width: 94%;
+}
+
+.user {
+  background: rgba(193, 170, 132, 0.14);
+  color: rgba(250, 246, 240, 0.95);
+  max-width: 68%;
+  word-break: break-word;
+  align-self: flex-end;
+}
+
+.recRowWrap {
+  max-width: 100%;
+  padding: 2px 0 4px;
+}
+
+.recRowLabel {
+  margin: 0 0 4px;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(218, 210, 200, 0.55);
+}
+
+.recRow {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.recRow::-webkit-scrollbar {
+  height: 4px;
+}
+
+.recRow::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.recChip {
+  flex: 0 0 auto;
+  width: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+
+.recChip:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.recChipImg {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.recChipTitle {
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: rgba(252, 248, 242, 0.94);
+  padding: 5px 6px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.recChipSub {
+  font-size: 0.58rem;
+  line-height: 1.2;
+  color: rgba(200, 192, 182, 0.65);
+  padding: 0 6px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 9px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+}
+
+.pickBtn {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(248, 243, 236, 0.9);
+  padding: 8px 9px;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.input {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(250, 246, 240, 0.95);
+  padding: 8px 10px;
+  outline: none;
+}
+
+.send {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(250, 246, 240, 0.95);
+  padding: 8px 11px;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

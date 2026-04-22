@@ -1,0 +1,26 @@
+.dot {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: 3.5px;
+  height: 3.5px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.dot:hover {
+  opacity: 1;
+}
+
+.dot:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
+}
